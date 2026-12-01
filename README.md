@@ -107,7 +107,7 @@ experimental:
 ```sh
 go vet ./...
 go test -race ./...
-go run github.com/traefik/yaegi/cmd/yaegi@v0.16.1 test -v .
+go run "github.com/traefik/yaegi/cmd/yaegi@$(sed -n 's/^YAEGI_VERSION="\(.*\)"$/\1/p' scripts/test-image.sh)" test -v .
 podman build -t traefik-api-key-auth:dev .
 IMAGE_REF=traefik-api-key-auth:dev ./scripts/test-image.sh
 ./lint.sh
